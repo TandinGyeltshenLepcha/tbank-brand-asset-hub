@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="664" height="332" viewBox="0 0 166 83" fill="none">
+  <title>Corner sweep — upper right</title>
+  <defs><linearGradient id="purple" x1="90" y1="1" x2="167" y2="58" gradientUnits="userSpaceOnUse"><stop stop-color="#3E1C6D"/><stop offset=".63" stop-color="#482477"/><stop offset="1" stop-color="#2D1261"/></linearGradient></defs>
+  <path d="M1 1 L166 1 L166 64 C152 37 138 20 113 11 C83 1 47 1 1 1 Z" fill="url(#purple)"/>
+  <path d="M68 1 L149 1 C158 7 163 16 166 24 L166 41 C150 20 125 7 100 4 Z" fill="#492379" opacity=".68"/>
+  <path d="M1 1 C55 1 86 7 111 18 C135 29 153 52 165.2 78" stroke="#D99239" stroke-width="1.6"/>
+</svg>
+

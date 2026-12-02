@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="378" height="107" viewBox="0 0 378 107"><title>Flowing band — main</title><defs>
+  <linearGradient id="purple" x1="0" y1="0" x2="0.9" y2="1">
+    <stop offset="0" stop-color="#2D1261"/><stop offset="0.55" stop-color="#36176C"/><stop offset="1" stop-color="#462379"/>
+  </linearGradient>
+  <linearGradient id="orange" x1="0" y1="0" x2="1" y2="0.6">
+    <stop offset="0" stop-color="#FF933C"/><stop offset="1" stop-color="#FE7F26"/>
+  </linearGradient>
+</defs><path d="M143 86 C201 108 229 108 270 87 C312 68 345 55 378 44 L378 104 L215 104 C188 102 164 94 143 86Z" fill="url(#orange)" /><path d="M0 94 C60 65 98 62 145 76 C197 92 231 94 277 72 C316 53 348 26 378 17 L378 45 C344 57 312 80 273 92 C224 110 185 99 144 85 C95 69 59 75 0 106Z" fill="url(#purple)" /><path d="M199 97 C249 95 279 81 316 57 C340 41 359 34 378 29 L378 45 C344 57 312 80 273 92 C246 102 223 103 199 97Z" fill="#4B257C" opacity="0.48"/><path d="M0 94 C66 59 97 49 146 64 C195 77 222 74 264 57 C305 40 343 15 378 2" fill="none" stroke="#D99239" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="round"/></svg>

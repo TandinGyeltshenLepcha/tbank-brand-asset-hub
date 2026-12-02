@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="378" height="92" viewBox="0 0 378 92"><title>Flowing band — broad layered ribbon</title><defs>
+  <linearGradient id="purple" x1="0" y1="0" x2="0.9" y2="1">
+    <stop offset="0" stop-color="#2D1261"/><stop offset="0.55" stop-color="#36176C"/><stop offset="1" stop-color="#462379"/>
+  </linearGradient>
+  <linearGradient id="orange" x1="0" y1="0" x2="1" y2="0.6">
+    <stop offset="0" stop-color="#FF933C"/><stop offset="1" stop-color="#FE7F26"/>
+  </linearGradient>
+</defs><path d="M158 59 C221 90 290 61 378 37 L378 90 L225 90 C200 84 176 72 158 59Z" fill="url(#orange)" /><path d="M0 49 C59 8 100 12 155 43 C218 78 272 62 378 12 L378 38 C282 63 235 94 166 65 C104 36 75 23 0 68Z" fill="url(#purple)" /><path d="M181 68 C247 73 296 43 378 27 L378 38 C282 63 235 94 181 68Z" fill="#4B267C" opacity="0.55"/><path d="M0 77 C64 35 103 31 159 43 C219 57 260 41 378 2" fill="none" stroke="#D99239" stroke-width="2.25" stroke-linecap="butt" stroke-linejoin="round"/></svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="161" height="83" viewBox="0 0 161 83">
+  <title>Circle motif — variation 01</title>
+  <desc>Compact purple, peach and orange circle arrangement on a transparent canvas.</desc>
+  <defs><clipPath id="frame"><rect width="161" height="83"/></clipPath><clipPath id="dome"><circle cx="52" cy="86" r="51"/></clipPath></defs>
+  <g clip-path="url(#frame)">
+    <circle cx="110" cy="47" r="39.5" fill="none" stroke="#D8A263" stroke-width="0.9"/>
+    <circle cx="96" cy="61" r="26" fill="#FEDEC5"/>
+    <circle cx="52" cy="86" r="51" fill="#3E217D"/>
+    <circle cx="71" cy="78" r="29" fill="none" stroke="#D99239" stroke-width="0.65" clip-path="url(#dome)"/>
+    <circle cx="112" cy="62" r="24" fill="#FE8737"/>
+  </g>
+</svg>

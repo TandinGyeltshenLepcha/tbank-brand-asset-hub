@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="664" height="332" viewBox="0 0 166 83" fill="none">
+  <title>Corner sweep — rising ribbon</title>
+  <defs><linearGradient id="purple" x1="17" y1="81" x2="158" y2="12" gradientUnits="userSpaceOnUse"><stop stop-color="#2D1261"/><stop offset="1" stop-color="#3E1C6D"/></linearGradient></defs>
+  <path d="M13 82 C39 73 56 60 77 39 C100 15 124 5 166 8 L166 21 C130 17 108 24 84 44 C60 64 43 77 13 82 Z" fill="url(#purple)"/>
+  <path d="M62 61 C87 37 111 14 145 13 C152 12.8 159 13.1 166 14 L166 21 C130 17 108 24 84 44 Z" fill="#492379" opacity=".66"/>
+  <path d="M1 81 C29 72 50 49 72 30 C98 7 123 -.2 165 1.8" stroke="#D99239" stroke-width="1.6"/>
+</svg>
+

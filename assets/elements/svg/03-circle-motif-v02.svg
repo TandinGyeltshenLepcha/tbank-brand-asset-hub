@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="164" height="86" viewBox="0 0 164 86">
+  <title>Circle motif — variation 02</title>
+  <desc>Two overlapping gold circular outlines with transparent interiors.</desc>
+  <defs><clipPath id="frame"><rect width="164" height="86"/></clipPath></defs>
+  <g clip-path="url(#frame)" fill="none">
+    <ellipse cx="96" cy="54" rx="54.5" ry="53" stroke="#D8A263" stroke-width="1.05"/>
+    <circle cx="55" cy="98" r="55" stroke="#D99239" stroke-width="1.35"/>
+  </g>
+</svg>

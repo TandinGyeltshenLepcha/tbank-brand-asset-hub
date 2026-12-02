@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="355" height="139" viewBox="0 0 355 139">
+  <title>Circle motif — main</title>
+  <desc>Transparent reconstruction of the overlapping circular brand motif. Its straight lower edge is intentional.</desc>
+  <defs><clipPath id="frame"><rect width="355" height="139"/></clipPath><clipPath id="dome"><circle cx="115" cy="168" r="101"/></clipPath></defs>
+  <g clip-path="url(#frame)">
+    <ellipse cx="260" cy="85" rx="94" ry="83" fill="none" stroke="#D99239" stroke-width="1.8"/>
+    <circle cx="218" cy="126" r="61" fill="#FEDEC5"/>
+    <circle cx="262" cy="132" r="57" fill="#FE8737"/>
+    <circle cx="115" cy="168" r="101" fill="#3E217D"/>
+    <circle cx="160" cy="165" r="62" fill="none" stroke="#D99239" stroke-width="1.35" clip-path="url(#dome)"/>
+  </g>
+</svg>

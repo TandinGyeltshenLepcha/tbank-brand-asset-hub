@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="378" height="61" viewBox="0 0 378 61"><title>Flowing band — shallow orange wedge</title><defs>
+  <linearGradient id="purple" x1="0" y1="0" x2="0.9" y2="1">
+    <stop offset="0" stop-color="#2D1261"/><stop offset="0.55" stop-color="#36176C"/><stop offset="1" stop-color="#462379"/>
+  </linearGradient>
+  <linearGradient id="orange" x1="0" y1="0" x2="1" y2="0.6">
+    <stop offset="0" stop-color="#FF933C"/><stop offset="1" stop-color="#FE7F26"/>
+  </linearGradient>
+</defs><path d="M190 50 C247 68 301 49 378 24 L378 42 C314 61 258 67 190 50Z" fill="url(#orange)" /><path d="M0 37 C64 2 99 7 155 29 C223 57 271 54 378 13 L378 24 C278 65 227 66 164 39 C107 16 70 16 0 53Z" fill="url(#purple)" /><path d="M0 29 C60 -4 99 -6 157 18 C224 46 273 49 378 3" fill="none" stroke="#D99239" stroke-width="2.1" stroke-linecap="butt" stroke-linejoin="round"/></svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="161" height="86" viewBox="0 0 161 86">
+  <title>Circle motif — variation 05</title>
+  <desc>Layered pale peach circles, an orange dome and a fine gold ring.</desc>
+  <defs><clipPath id="frame"><rect width="161" height="86"/></clipPath></defs>
+  <g clip-path="url(#frame)">
+    <circle cx="57" cy="66" r="57" fill="#FEDEC5"/>
+    <circle cx="69" cy="89" r="43" fill="#F8CDA7" fill-opacity="0.72"/>
+    <circle cx="107" cy="89" r="53" fill="none" stroke="#D99239" stroke-width="1.15"/>
+    <circle cx="105" cy="100" r="49" fill="#FE8737"/>
+  </g>
+</svg>

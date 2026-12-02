@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1416" height="520" viewBox="0 0 354 130" fill="none">
+  <title>Corner sweep — main</title>
+  <desc>Transparent orange and purple rising corner sweep, reconstructed from the supplied reference.</desc>
+  <defs>
+    <linearGradient id="purple" x1="85" y1="127" x2="354" y2="23" gradientUnits="userSpaceOnUse"><stop stop-color="#2D1261"/><stop offset=".7" stop-color="#3E1C6D"/><stop offset="1" stop-color="#442074"/></linearGradient>
+    <linearGradient id="orange" x1="195" y1="118" x2="345" y2="75" gradientUnits="userSpaceOnUse"><stop stop-color="#FF8B2C"/><stop offset=".46" stop-color="#FF7A1D"/><stop offset="1" stop-color="#FE7F26"/></linearGradient>
+  </defs>
+  <path d="M0 130 C71 130 112 128 153 112 C196 96 226 68 259 49 C292 30 323 22 354 19 L354 130 Z" fill="url(#purple)"/>
+  <path d="M112 130 C175 127 207 108 240 85 C284 54 318 40 354 34 L354 62 C315 70 288 85 258 105 C229 123 207 130 176 130 Z" fill="#492379"/>
+  <path d="M166 130 C204 128 229 110 254 90 C289 62 322 48 354 43 L354 130 Z" fill="url(#orange)"/>
+  <path d="M2 129 C68 128 111 115 149 98 C193 78 226 53 263 33 C296 15 328 5 353 1.7" stroke="#D99239" stroke-width="2.2"/>
+</svg>
+

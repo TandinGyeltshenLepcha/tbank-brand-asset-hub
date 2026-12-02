@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="378" height="57" viewBox="0 0 378 57"><title>Flowing band — fine outlines</title><defs>
+  <linearGradient id="purple" x1="0" y1="0" x2="0.9" y2="1">
+    <stop offset="0" stop-color="#2D1261"/><stop offset="0.55" stop-color="#36176C"/><stop offset="1" stop-color="#462379"/>
+  </linearGradient>
+  <linearGradient id="orange" x1="0" y1="0" x2="1" y2="0.6">
+    <stop offset="0" stop-color="#FF933C"/><stop offset="1" stop-color="#FE7F26"/>
+  </linearGradient>
+</defs><path d="M0 28 C65 -5 96 -3 151 20 C219 50 277 72 378 31" fill="none" stroke="#D99239" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="round"/><path d="M0 37 C64 2 98 7 154 28 C218 54 277 49 378 5" fill="none" stroke="#33185C" stroke-width="1.7"/><path d="M149 27 C213 56 278 59 378 18" fill="none" stroke="#332C4D" stroke-width="0.85"/></svg>

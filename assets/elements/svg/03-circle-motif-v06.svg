@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="164" height="86" viewBox="0 0 164 86">
+  <title>Circle motif — variation 06</title>
+  <desc>Peach circle and gold ring behind a softly shaded purple foreground dome.</desc>
+  <defs><clipPath id="frame"><rect width="164" height="86"/></clipPath><radialGradient id="purple" cx="44%" cy="28%" r="78%"><stop offset="0" stop-color="#4B298D"/><stop offset="0.64" stop-color="#3E217D"/><stop offset="1" stop-color="#2C115E"/></radialGradient></defs>
+  <g clip-path="url(#frame)">
+    <circle cx="37" cy="67" r="35" fill="#FEDEC5"/>
+    <circle cx="87" cy="50" r="50.5" fill="none" stroke="#D99239" stroke-width="1.05"/>
+    <ellipse cx="107" cy="103" rx="59" ry="64" fill="url(#purple)"/>
+  </g>
+</svg>
