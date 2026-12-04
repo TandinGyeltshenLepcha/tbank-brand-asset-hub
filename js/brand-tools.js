@@ -6,7 +6,7 @@
   const logos = Object.values(LOGO_CARDS).map(makeLogo => makeLogo());
   const colours = [
     ['Royal Purple', '#381F68'], ['Prosperity Orange', '#F58113'],
-    ['Charcoal', '#242127'], ['White', '#FFFFFF']
+    ['Midnight Dark', '#242127'], ['Sweet Cream', '#F7F5F0']
   ];
   let photoUrl = '';
 

@@ -16,6 +16,17 @@
  *            items?:any[], note?:string}} Panel
  */
 
+// One naming convention for displayed assets and browser-saved downloads.
+const tBankAssetName = value => 'T Bank ' + String(value)
+ .replace(/^t\s*bank[\s_-]*/i, '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
+const tBankDownloadName = value => {
+ const file = decodeURIComponent(String(value).split('?')[0].split('/').pop());
+ const dot = file.lastIndexOf('.');
+ const aliases = {'tbank-logo-primary':'Primary Logo','tbank-logo-inverse':'Inverse Logo','tbank-logo-monochrome-negative':'Monochrome White Logo','tbank-logo-monochrome-positive':'Monochrome Black Logo','tbank-symbol':'Logo Symbol','Monochrome Black':'Monochrome Black Logo','tbank-brand-book':'Brand Book','tbank-social-square-templates':'Social Post Templates','tbank-social-story-templates':'Social Story Templates'};
+ const stem = dot > 0 ? file.slice(0,dot) : file;
+ return tBankAssetName(aliases[stem] || stem) + (dot > 0 ? file.slice(dot).toLowerCase() : '');
+};
+
 const LOGO_SRC = 'assets/logos/tbank-logo-display.svg';
 
 /** Shown under the section title when a section has no description of its own. */
@@ -23,9 +34,9 @@ const FALLBACK_DESC = 'Placeholder content. Approved T Bank assets and downloads
 
 /* Existing palette data (previously inline in app.js renderPanel). [name, hex, ink] */
 const COLOUR_SWATCHES = [
-  ['T Bank Purple', '#3B1F6B', '#fff'], ['T Bank Orange', '#F7931E', '#1A1A1A'],
-  ['Warm Off-White', '#FFF7E9', '#1A1A1A'], ['Charcoal', '#1A1A1A', '#fff'],
-  ['Yellow Accent', '#FAD409', '#1A1A1A'], ['White', '#FFFFFF', '#1A1A1A']
+  ['Royal Purple', '#381F68', '#fff'], ['Prosperity Orange', '#F58113', '#1A1A1A'],
+  ['Sernya Gold', '#FAD409', '#1A1A1A'], ['Heritage Amber', '#F79F1F', '#1A1A1A'],
+  ['Sweet Cream', '#F7F5F0', '#1A1A1A'], ['Midnight Dark', '#242127', '#fff']
 ];
 
 /* Existing type data (previously inline in app.js renderPanel). */
@@ -61,6 +72,17 @@ const LOGO_CARDS = {
   negative: () => logoCard('Monochrome negative', 'tbank-logo-monochrome-negative.png', '#000', '#fff', 'monochrome negative logo', 'Use on dark backgrounds when only one colour is available.'),
   positive: () => logoCard('Monochrome positive', 'tbank-logo-monochrome-positive.png', '#fff', '#1A1A1A', 'monochrome positive logo', 'Use on light backgrounds when only one colour is available.')
 };
+// Preserve the transparent previews and offer the supplied editable sources.
+const logoSourceFiles = {
+ primary: ['tbank-logo-primary.svg','tbank-logo-primary.png','Primary Logo.psd'],
+ inverse: ['tbank-logo-inverse.png','Inverse Logo.psd'],
+ negative: ['tbank-logo-monochrome-negative.png','Monochrome White Logo.psd','Monochrome Logo.psd'],
+ positive: ['tbank-logo-monochrome-positive.png','Monochrome Black.psd']
+};
+Object.entries(logoSourceFiles).forEach(([key,files])=>{
+ const make=LOGO_CARDS[key];
+ LOGO_CARDS[key]=()=>({...make(),downloads:files.map(filename=>({href:L(filename),filename,label:`Download ${filename}`}))});
+});
 /** Kept for the Official Logos section: the primary logo plus symbol. */
 const primaryLogoCard = () => LOGO_CARDS.primary();
 
@@ -84,9 +106,9 @@ const SECTION_CONTENT = {
     desc: 'The complete T Bank brand book. Page through it here or download the PDF.',
     panels: [
       { label: 'Brand Book', kind: 'pdf',
-        pdf: { file: 'assets/brandbook/tbank-brand-book.pdf', filename: 'TBank-Brand-Book.pdf', size: '1.5 MB', pages: 43,
-          page: n => `assets/brandbook/pages/p-${String(n).padStart(2, '0')}.jpg`,
-          chapters: [['Cover', 1], ['Foundations', 2], ['Logo', 10], ['Colour', 20], ['Typography', 25], ['Graphic', 28], ['Imagery', 31], ['Voice', 34], ['Icons', 38], ['Contents', 43]] } }
+        pdf: { file: 'assets/brandbook/tbank-brand-book.pdf', filename: 'TBank-Brand-Book.pdf', size: '1.1 MB', pages: 43,
+          page: n => `assets/brandbook/pages/p-${String(n).padStart(2, '0')}.jpg?v=latest-20261204`,
+          chapters: [['Cover',1],['Contents',2],['Foundations',3],['Logo',11],['Colour',21],['Typography',26],['Graphic',31],['Imagery',33],['Voice',36],['Icons',40]] } }
     ]
   },
   // Social Media Templates > Colour-Based Template System: one editorial spread (intro + four colour blocks).
@@ -95,12 +117,12 @@ const SECTION_CONTENT = {
     panels: [
       { label: 'Colour System', kind: 'spread',
         eyebrow: 'Colour-based template system', heading: ['Four Colours.', 'Four Jobs.'],
-        body: ['Orange asks for action. Purple builds trust. Charcoal signals security. White keeps everything in order.'],
+        body: ['Prosperity Orange asks for action. Royal Purple builds trust. Midnight Dark signals security. Sweet Cream keeps everything in order.'],
         items: [
           { num: '01', name: 'Prosperity Orange', role: 'Action', hex: '#F58113', cmyk: '0 45 92 4', ink: '#242127' },
           { num: '02', name: 'Royal Purple', role: 'Trust, premium & information', hex: '#381F68', cmyk: '43 70 0 59', ink: '#FFFFFF' },
-          { num: '03', name: 'Charcoal', role: 'Security & serious communication', hex: '#242127', cmyk: '8 15 0 85', ink: '#FFFFFF' },
-          { num: '04', name: 'White', role: 'Structural neutral', hex: '#FFFFFF', cmyk: '0 0 0 0', ink: '#381F68' }
+          { num: '03', name: 'Midnight Dark', role: 'Security & serious communication', hex: '#242127', cmyk: '8 15 0 85', ink: '#FFFFFF' },
+          { num: '04', name: 'Sweet Cream', role: 'Structural neutral', hex: '#F7F5F0', cmyk: '0 1 3 3', ink: '#381F68' }
         ] }
     ]
   },
@@ -118,7 +140,7 @@ const SECTION_CONTENT = {
           { num: '01', name: 'Product Highlight', use: 'Cards and everyday products', colour: 'Royal Purple', hex: '#381F68', role: 'Trust & information', artboard: 1, img: 'assets/social/templates/01-product-highlight.jpg' },
           { num: '02', name: 'Recruitment', use: 'Hiring and careers', colour: 'Prosperity Orange', hex: '#F58113', role: 'Action', artboard: 2, img: 'assets/social/templates/02-recruitment.jpg' },
           { num: '03', name: 'Rate & Offer', use: 'Deposits, rates and offers', colour: 'Royal Purple', hex: '#381F68', role: 'Trust & information', artboard: 3, img: 'assets/social/templates/03-rate-and-offer.jpg' },
-          { num: '04', name: 'Security Alert', use: 'Fraud awareness and security notices', colour: 'Charcoal', hex: '#242127', role: 'Security', artboard: 4, img: 'assets/social/templates/04-security-alert.jpg' }
+          { num: '04', name: 'Security Alert', use: 'Fraud awareness and security notices', colour: 'Midnight Dark', hex: '#242127', role: 'Security', artboard: 4, img: 'assets/social/templates/04-security-alert.jpg' }
         ] },
       { title: 'Story Templates', label: 'Story Templates', kind: 'gallery', ratio: '9/16', spec: '1080 \u00d7 1920 px \u00b7 Instagram & Facebook Stories',
         file: { href: 'assets/social/stories/tbank-social-story-templates.ai', filename: 'TBank-Social-Story-Templates.ai', size: '11.0 MB', format: 'Adobe Illustrator' },
@@ -130,7 +152,7 @@ const SECTION_CONTENT = {
           { num: '01', name: 'Product Highlight', use: 'Cards and everyday products', colour: 'Royal Purple', hex: '#381F68', role: 'Trust & information', artboard: 3, img: 'assets/social/stories/01-product-highlight.jpg' },
           { num: '02', name: 'Recruitment', use: 'Hiring and careers', colour: 'Prosperity Orange', hex: '#F58113', role: 'Action', artboard: 4, img: 'assets/social/stories/02-recruitment.jpg' },
           { num: '03', name: 'Rate & Offer', use: 'Deposits, rates and offers', colour: 'Royal Purple', hex: '#381F68', role: 'Trust & information', artboard: 2, img: 'assets/social/stories/03-rate-and-offer.jpg' },
-          { num: '04', name: 'Security Alert', use: 'Fraud awareness and security notices', colour: 'Charcoal', hex: '#242127', role: 'Security', artboard: 1, img: 'assets/social/stories/04-security-alert.jpg' }
+          { num: '04', name: 'Security Alert', use: 'Fraud awareness and security notices', colour: 'Midnight Dark', hex: '#242127', role: 'Security', artboard: 1, img: 'assets/social/stories/04-security-alert.jpg' }
         ] }
     ]
   },
@@ -154,9 +176,9 @@ const SECTION_CONTENT = {
   'identity/colour-palette': {
     desc: 'The colours that represent T Bank. Hover or tap a tint to preview it. Click a value to copy it.',
     panels: [
-      { title: 'Primary Color', kind: 'palette', items: [{ name: 'T Bank Purple', hex: '#3B1F6B' }, { name: 'T Bank Orange', hex: '#F7931E' }] },
-      { title: 'Secondary Color', kind: 'palette', items: [{ name: 'Yellow Accent', hex: '#FAD409' }, { name: 'Warm Off-White', hex: '#FFF7E9' }] },
-      { title: 'Neutral Color', kind: 'palette', items: [{ name: 'Charcoal', hex: '#1A1A1A' }, { name: 'White', hex: '#FFFFFF' }] }
+      { title: 'Primary Color', kind: 'palette', items: [{ name: 'Royal Purple', hex: '#381F68' }, { name: 'Prosperity Orange', hex: '#F58113' }] },
+      { title: 'Secondary Color', kind: 'palette', items: [{ name: 'Sernya Gold', hex: '#FAD409' }, { name: 'Heritage Amber', hex: '#F79F1F' }] },
+      { title: 'Neutral Color', kind: 'palette', items: [{ name: 'Midnight Dark', hex: '#242127' }, { name: 'Sweet Cream', hex: '#F7F5F0' }] }
     ]
   },
   // Typography: primary + secondary typeface (copy supplied by the brand team).

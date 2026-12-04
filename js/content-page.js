@@ -20,8 +20,8 @@ const ContentPage = (() => {
   /* ---------- rendering ---------- */
   function card(it, panelTitle) {
     const name = it.label || panelTitle || 'T Bank logo';
-    const dl = it.download
-      ? `<a class="cp-dl" href="${esc(it.download.href)}" download="${esc(it.download.filename)}" aria-label="${esc(it.download.label)}">${DL}</a>` : '';
+    const dl = (it.downloads || (it.download ? [it.download] : [])).map(file =>
+      `<a class="cp-dl" href="${esc(file.href)}" download="${esc(file.filename)}" aria-label="${esc(file.label)}">${DL}</a>`).join('');
     return `<figure class="cp-fig"><div class="cp-card" style="--bg:${it.bg};--fg:${it.fg}">
       <img src="${esc(it.src)}" alt="${esc(name)}"${it.filter ? ` style="filter:${it.filter}"` : ''}></div>
       ${it.label ? `<figcaption><b>${esc(it.label)}</b>${it.desc ? `<span>${esc(it.desc)}</span>` : ''}</figcaption>` : ''}${dl}</figure>`;
@@ -35,7 +35,7 @@ const ContentPage = (() => {
           <div><h2>Primary logo</h2><p>${esc(primary.desc)}</p></div>
           <div class="cp-logo-actions">
             <button type="button" class="cp-tool-launch" data-open-brand-tool="preview">Preview logo</button>
-            <a href="${esc(primary.download.href)}" download="${esc(primary.download.filename)}">Download SVG</a>
+            ${(primary.downloads || [primary.download]).map(file => `<a href="${esc(file.href)}" download="${esc(file.filename)}">Download ${esc(file.filename.split('.').pop().toUpperCase())}</a>`).join('')}
           </div>
         </figcaption>
       </figure>
@@ -198,7 +198,7 @@ const ContentPage = (() => {
   }
   function iconLibrary(){const first=iconItems('black');return '<div class="cp-icon-library"><div class="cp-icon-tools"><label>Find an icon<input type="search" data-icon-search placeholder="Search wallet, arrow, user…"></label><label>Colour<select data-icon-colour>'+ICON_PANELS.map(p=>'<option value="'+esc(p.label.toLowerCase())+'">'+esc(p.label)+'</option>').join('')+'</select></label></div><p class="cp-icon-count" role="status">'+first.count+' icons</p><div class="cp-icon-grid">'+first.html+'</div><a class="cp-pack" href="assets/icons/iconography.zip" download>Download all colours · ZIP</a></div>';}
   function refreshIcons(target){const library=target.closest('.cp-icon-library');if(!library)return;const result=iconItems(library.querySelector('[data-icon-colour]').value,library.querySelector('[data-icon-search]').value);const grid=library.querySelector('.cp-icon-grid');grid.innerHTML=result.html||'<p>No icons match your search.</p>';grid.scrollTop=0;library.querySelector('.cp-icon-count').textContent=result.count+' icons';decorateDownloads(library);}
-  function decorateDownloads(scope=root){scope.querySelectorAll('a[download]').forEach(a=>{if(a.dataset.sized)return;const href=a.getAttribute('href').split('?')[0];const size=ASSET_SIZES[href];if(!size)return;const bytes=size>=1048576?(size/1048576).toFixed(1)+' MB':Math.max(1,Math.round(size/1024))+' KB';a.title=(a.getAttribute('aria-label')||a.textContent.trim()||'Download')+' · '+bytes;a.dataset.sized='true';if(a.classList.contains('cp-dl')){a.textContent='Download '+href.split('.').pop().toUpperCase();} if(a.querySelector('small'))return;if(!a.closest('.cp-resource')&&!a.classList.contains('cp-pack')){const meta=document.createElement('small');meta.className='file-size';meta.textContent=bytes;a.appendChild(meta);}else a.append(' · '+bytes);});}
+  function decorateDownloads(scope=root){scope.querySelectorAll('a[download]').forEach(a=>{a.setAttribute('download',tBankDownloadName(a.getAttribute('download') || a.getAttribute('href')));if(a.dataset.sized)return;const href=a.getAttribute('href').split('?')[0];const size=ASSET_SIZES[href];if(!size)return;const bytes=size>=1048576?(size/1048576).toFixed(1)+' MB':Math.max(1,Math.round(size/1024))+' KB';a.title=(a.getAttribute('aria-label')||a.textContent.trim()||'Download')+' · '+bytes;a.dataset.sized='true';if(a.classList.contains('cp-dl')){a.textContent='Download '+href.split('.').pop().toUpperCase();} if(a.querySelector('small'))return;if(!a.closest('.cp-resource')&&!a.classList.contains('cp-pack')){const meta=document.createElement('small');meta.className='file-size';meta.textContent=bytes;a.appendChild(meta);}else a.append(' · '+bytes);});}
   root.addEventListener('input',e=>{if(e.target.matches('[data-icon-search]'))refreshIcons(e.target);});
   root.addEventListener('change',e=>{if(e.target.matches('[data-icon-colour]'))refreshIcons(e.target);if(e.target.matches('#cp-section-select')&&st)st.o.onSelect(e.target.value);});
 
@@ -255,6 +255,13 @@ const ContentPage = (() => {
         copy.className = ''; copy.removeAttribute('style');
         copy.textContent = a.getAttribute('download') || a.closest('.cp-resource')?.querySelector('h3')?.textContent || a.getAttribute('aria-label') || a.textContent.trim() || href.split('/').pop();
         links.set(href,copy);
+      });
+      // Keep the same campaign source options available from every viewing angle.
+      (SECTION_CONTENT[`${st.book.id}/${st.section.id}`]?.downloads || []).forEach(file => {
+        const a = document.createElement('a');
+        a.href = file.href; a.download = tBankDownloadName(file.filename);
+        a.textContent = a.download;
+        links.set(file.href, a);
       });
       toolbar.replaceChildren();
       toolbar.hidden = !links.size;
@@ -339,7 +346,7 @@ const ContentPage = (() => {
   /** Replace the section-specific DOM (panels + ruler). Header, cover and ruler shell are never rebuilt. */
   function mount(section) {
     root.dataset.section = section.id;
-    const sections = st.book.id === 'social' ? st.book.secs : [section];
+    const sections = [section];
     const allParts = sections.map(sec => sectionParts(st.book, sec));
     const parts = {panelsHTML: allParts.map(p=>p.panelsHTML).join(''), rulerHTML: allParts.map(p=>p.rulerHTML).join(''), labels: allParts.flatMap(p=>p.labels), n: allParts.reduce((n,p)=>n+p.n,0)};
     st.panels.forEach(p => p.remove());
@@ -359,11 +366,7 @@ const ContentPage = (() => {
     decorateDownloads(st.inner);
     refreshSectionDownloads();
     layout();
-    if (st.book.id === 'social') {
-      const first = st.panels.find(p => p.dataset.section === section.id);
-      if(first) st.track.scrollTo({top:first.offsetTop,behavior:'instant'});
-      update();
-    }
+
   }
 
   function close() {
@@ -382,7 +385,7 @@ const ContentPage = (() => {
     if (!st) return;
     const { track, inner, panels } = st;
     const inset = parseFloat(getComputedStyle(inner).paddingRight) || 0;
-    st.wide = innerWidth > 760 && !['social','guidelines','downloads'].includes(st.book.id);
+    st.wide = innerWidth > 760 && st.book.id !== 'guidelines';
     const max = Math.max(0, track.scrollWidth - track.clientWidth);
     st.stops = st.wide
       ? panels.map((p, i) => i === 0 ? 0 : Math.min(max, Math.max(0, p.offsetLeft - inset)))
@@ -425,13 +428,7 @@ const ContentPage = (() => {
       st.rin.style.transform = `translate3d(${(anchor - left - st.L - position * st.gap).toFixed(2)}px,0,0)`;
     }
     const a = Math.round(position);
-    if(st.book.id === 'social') {
-      const sid = st.panels[a]?.dataset.section;
-      if(sid && sid !== st.section.id) {
-        st.section = st.book.secs.find(s=>s.id===sid);
-        root.dataset.section=sid;setCurrent(sid);st.o.onRead?.(sid);
-      }
-    }
+
 
     if (a !== st.active) {
       st.rbs.forEach((b, i) => { b.classList.toggle('on', i === a); i === a ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); });
@@ -619,12 +616,7 @@ const ContentPage = (() => {
   function show(section, options={}) {
     if(!st||st.intro||section.id===st.section.id)return;
     endTurn();
-    if(st.book.id === 'social') {
-      st.section=section;root.dataset.section=section.id;setCurrent(section.id);
-      const panel=st.panels.find(p=>p.dataset.section===section.id);
-      if(panel)st.track.scrollTo({top:panel.offsetTop,behavior:'instant'});
-      st.acc=0;update();return;
-    }
+
     const state=st;
     const index=st.book.secs.findIndex(s=>s.id===st.section.id);
     const dir=st.book.secs.findIndex(s=>s.id===section.id)<index?-1:1;

@@ -4063,7 +4063,7 @@ SECTION_CONTENT['business/presentation-templates'].panels[0].kind='slide-library
 SECTION_CONTENT['business/presentation-templates'].panels[0].slides=["assets/business/slides/Slide1.PNG","assets/business/slides/Slide2.PNG","assets/business/slides/Slide3.PNG","assets/business/slides/Slide4.PNG","assets/business/slides/Slide5.PNG","assets/business/slides/Slide6.PNG","assets/business/slides/Slide7.PNG","assets/business/slides/Slide8.PNG","assets/business/slides/Slide9.PNG","assets/business/slides/Slide10.PNG","assets/business/slides/Slide11.PNG","assets/business/slides/Slide12.PNG","assets/business/slides/Slide13.PNG","assets/business/slides/Slide14.PNG","assets/business/slides/Slide15.PNG","assets/business/slides/Slide16.PNG","assets/business/slides/Slide17.PNG"];
 // Supplied brochure and marketing mockups.
 const marketingImage=(name,file,description)=>({name,description,img:'assets/business/marketing/'+file,href:'assets/business/marketing/'+file,format:file.endsWith('.png')?'PNG image':'JPG mockup'});
-SECTION_CONTENT['business/marketing-collateral']={desc:'T Bank brochure artwork showing the outside and inside panels.',panels:[{title:'Brochure',label:'Brochure',kind:'resources',items:[marketingImage('T Bank brochure','brochure.png','Combined outside and inside artwork. PNG preview and download; editable source not supplied with this version.')]}]};
+SECTION_CONTENT['business/marketing-collateral']={desc:'T Bank brochure artwork showing the outside and inside panels.',panels:[{title:'Brochure',label:'Brochure',kind:'resources',items:[{name:'T Bank brochure',description:'Combined outside and inside artwork. Download the editable Illustrator file.',img:'assets/business/marketing/brochure.png?v=brochure-20261204',href:'assets/business/marketing/TBank-Brochure-Inside-and-Outside.ai',format:'AI'}]}]};
 SECTION_CONTENT['business/posters-flyers']={desc:'Outdoor advertising mockups. Each view shows the same poster design in context.',panels:[{title:'Outdoor Poster',label:'Front View',kind:'resources',items:[marketingImage('Outdoor poster — front view','outdoor-poster-front.jpg','Banking That Moves With You. Outdoor advertising mockup; JPG download.')]},{title:'Outdoor Poster — Angled View',label:'Angled View',kind:'resources',items:[marketingImage('Outdoor poster — angled view','outdoor-poster-angle.jpg','An alternative view of the same outdoor poster design.')]}]};
 SECTION_CONTENT['business/campaign-materials']={desc:'Brand campaign applications for physical events and promotional spaces.',panels:[{title:'Roll-up Banner',label:'Roll-up',kind:'resources',items:[marketingImage('Roll-up banner','roll-up-banner.jpg','Banking for What Matters. Freestanding promotional banner mockup.')]},{title:'Event Backdrop',label:'Backdrop',kind:'resources',items:[marketingImage('Event backdrop — front view','event-backdrop-front.jpg','Forward Together. Stage backdrop mockup.')]},{title:'Event Backdrop — Angled View',label:'Backdrop Angle',kind:'resources',items:[marketingImage('Event backdrop — angled view','event-backdrop-angle.jpg','An alternative view of the same event backdrop design.')]}]};
 // Keep individual stationery items; omit the combined pack panel.
@@ -4073,6 +4073,18 @@ SECTION_CONTENT['downloads/contact-support']={desc:'T Bank Limited contact detai
 // Outdoor poster mockups belong with the marketing campaign applications.
 SECTION_CONTENT['business/campaign-materials'].panels.push(...SECTION_CONTENT['business/posters-flyers'].panels);
 delete SECTION_CONTENT['business/posters-flyers'];
+
+// Usage guidance and head-office details remain available alongside downloads.
+SECTION_CONTENT['downloads/usage-guide']=SECTION_CONTENT['downloads/usage-instructions'];
+SECTION_CONTENT['downloads/usage-guide'].desc='How to use T Bank brand files, install the typefaces and prepare artwork.';
+SECTION_CONTENT['downloads/location']={desc:'Find T Bank Head Office in Thimphu.',panels:[{title:'T Bank Head Office',label:'Location',kind:'contact',items:[{label:'Location',value:'TCC Complex Building, Samten Lam, Thimphu, Bhutan'},{label:'Directions',value:'Open T Bank Head Office in Google Maps',href:'https://www.google.com/maps/search/?api=1&query=T+Bank+TCC+Complex+Samten+Lam+Thimphu+Bhutan'},{label:'Postal address',value:'P.O. Box 631, Thimphu'},{label:'Telephone',value:'+975 77170099',href:'tel:+97577170099'},{label:'Email',value:'info@tbank.bt',href:'mailto:info@tbank.bt'}]}]};
+
+// Shared editable campaign sources: every preview angle uses the same originals.
+SECTION_CONTENT['business/campaign-materials'].downloads = [
+ {name:'T Bank Billboard',href:'assets/business/marketing/T Bank Billboard.ai',filename:'T Bank Billboard.ai',format:'AI'},
+ {name:'T Bank Roll-up Banner',href:'assets/business/marketing/T Bank Roll-up Banner.zip',filename:'T Bank Roll-up Banner.zip',format:'ZIP'},
+ {name:'T Bank City Light',href:'assets/business/marketing/T Bank City Light.zip',filename:'T Bank City Light.zip',format:'ZIP'}
+];
 
 // A single download index replaces duplicate logo, typeface and pattern pages.
 (() => {
@@ -4091,5 +4103,35 @@ delete SECTION_CONTENT['business/posters-flyers'];
   Object.entries(SECTION_CONTENT).filter(([key]) => !key.startsWith('downloads/')).forEach(([key,section]) => visit(section, key.split('/').pop().replaceAll('-', ' ')));
   const existing = SECTION_CONTENT['downloads/approved-assets'].panels.flatMap(p => p.items || []);
   existing.forEach(item => { if (item.href && !files.has(item.href)) files.set(item.href,item); });
-  SECTION_CONTENT['downloads/approved-assets'] = {desc:'One index of the downloadable brand files. Browse other sections for previews and usage guidance.',panels:[{title:'All Brand Files',kind:'resources',items:[...files.values()]}]};
+  const resourceNames={
+ 'tbank-logo-primary.png':'Primary Logo','Monochrome Black.psd':'Monochrome Black Logo','tbank-logo-primary.svg':'Primary Logo','tbank-symbol.png':'Logo Symbol','tbank-logo-inverse.png':'Inverse Logo',
+ 'tbank-logo-monochrome-negative.png':'Monochrome White Logo','tbank-logo-monochrome-positive.png':'Monochrome Black Logo',
+ 'tbank-brand-book.pdf':'Brand Book','tbank-social-square-templates.ai':'Social Post Templates','tbank-social-story-templates.ai':'Social Story Templates',
+ 'presentation-template.pptx':'Presentation Template','Business Card (horizontal).ai':'Horizontal Business Card','Business Card (vertical).ai':'Vertical Business Card',
+ 'Letterhead and Envelope.ai':'Letterhead and Envelope','ID Card.jpeg':'ID Card','TBank-Brochure-Inside-and-Outside.ai':'Brochure',
+ 'roll-up-banner.jpg':'Roll-up Banner','event-backdrop-front.jpg':'Event Backdrop — Front View','event-backdrop-angle.jpg':'Event Backdrop — Angled View',
+ 'outdoor-poster-front.jpg':'Outdoor Poster — Front View','outdoor-poster-angle.jpg':'Outdoor Poster — Angled View','iconography.zip':'Iconography Pack','stationery.zip':'Stationery Pack',
+ 'PlayfairDisplay-Variable.ttf':'Font — Playfair Display','PlayfairDisplay-Italic-Variable.ttf':'Font — Playfair Display Italic',
+ 'IBMPlexSans-Variable.ttf':'Font — IBM Plex Sans','IBMPlexSans-Italic-Variable.ttf':'Font — IBM Plex Sans Italic'
+};
+ files.forEach(item=>{const filename=item.href.split('/').pop().split('?')[0];let label=resourceNames[filename]||item.name;
+ if(filename==='OFL.txt')label=item.href.includes('playfair')?'Font Licence — Playfair Display':'Font Licence — IBM Plex Sans';
+ item.name='T Bank '+label.replace(/^t\s*bank[-\s]*/i,'');
+ });
+ SECTION_CONTENT['downloads/approved-assets'] = {desc:'One index of the downloadable brand files. Browse other sections for previews and usage guidance.',panels:[{title:'All Brand Files',kind:'resources',items:[...files.values()]}]};
+})();
+
+// Normalize asset labels and suggested filenames without moving source files.
+(() => {
+ const seen = new WeakSet();
+ function visit(value) {
+  if (!value || typeof value !== 'object' || seen.has(value)) return;
+  seen.add(value);
+  if (value.filename) value.filename = tBankDownloadName(value.filename);
+  const asset = value.href || value.img || value.src || value.svg || value.png;
+  if (asset && value.name) value.name = tBankAssetName(value.name.replace(/\.(psd|ai|svg|png|jpg|jpeg|pdf|pptx|zip|ttf|txt)$/i,''));
+  if (asset && value.label && (value.src || value.svg)) value.label = tBankAssetName(value.label);
+  Object.values(value).forEach(visit);
+ }
+ Object.values(SECTION_CONTENT).forEach(visit);
 })();

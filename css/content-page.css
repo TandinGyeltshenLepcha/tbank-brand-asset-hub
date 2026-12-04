@@ -739,41 +739,10 @@
 .cp-panel:has(.cp-gal)::-webkit-scrollbar-thumb { background: #b7a8c0; border-radius: 3px; }
 
 
-/* Social template pages scroll naturally in both directions. */
-#content[data-book='social'] .cp-panel { overscroll-behavior-y: contain; scrollbar-width: thin; scroll-behavior: auto; }
-
-
-/* Native vertical reading for social templates avoids wheel/snap conflicts across engines. */
-#content[data-book="social"] { --rr: 0px; }
-#content[data-book="social"] .cp-track {
-  overflow-x: hidden; overflow-y: auto; scroll-snap-type: none;
-  overscroll-behavior: contain; scrollbar-width: auto; scroll-behavior: auto;
-}
-#content[data-book="social"] .cp-track::-webkit-scrollbar { display: block; width: 9px; }
-#content[data-book="social"] .cp-in {
-  display: block; width: 100%; min-width: 0; height: auto; min-height: 100%;
-}
-#content[data-book="social"] .cp-panel {
-  --bw: 100%; width: 100%; height: auto; min-height: 0; margin: 0;
-  padding: 28px 0 36px; overflow: visible; scroll-snap-align: none;
-}
-#content[data-book="social"] .cp-panel + .cp-panel { border-top: 1px solid var(--reader-rule); }
-#content[data-book="social"] .cp-panel.is-first::before,
-#content[data-book="social"] .cp-ruler { display: none; }
-#content[data-book="social"] .cp-sheet { display: none; }
-#content[data-book="social"] .cp-cover { top: 36px; }
-@media (max-width: 900px) {
-  #content[data-book="social"] .cp-cover { display: none; }
-  #content[data-book="social"] .cp-in { padding-inline: var(--inset); }
-}
-
-#content[data-book='social'] .cp-track { overflow-anchor: none; touch-action: pan-y; }
-
-
 /* The first reading position includes the book cover, not only the first panel. */
 @media (min-width: 761px) {
-  #content:not([data-book="social"]) .cp-panel.is-first { scroll-snap-align: none; }
-  #content:not([data-book="social"]) .cp-snap0 { scroll-snap-align: start; scroll-snap-stop: always; }
+  #content .cp-panel.is-first { scroll-snap-align: none; }
+  #content .cp-snap0 { scroll-snap-align: start; scroll-snap-stop: always; }
 }
 
 /* Panel positions are managed by the reader; browser snap must not offset the cover. */
@@ -799,14 +768,13 @@
 #content .cp-resource .cp-preview span { align-self: end; }
 #content .cp-slide-library, #content .cp-slide-grid { width: var(--bw); max-width: 100%; min-width: 0; }
 #content .cp-slide-grid > * { min-width: 0; }
-/* A full-width reader prioritizes the brand pages and the download index. */
-#content[data-book="guidelines"], #content[data-book="downloads"] { --rr: 0px; --p0: var(--inset); }
-#content[data-book="guidelines"] .cp-cover, #content[data-book="guidelines"] .cp-ruler,
-#content[data-book="downloads"] .cp-cover, #content[data-book="downloads"] .cp-ruler { display: none; }
-#content[data-book="guidelines"] .cp-track, #content[data-book="downloads"] .cp-track { overflow: hidden auto; scrollbar-width: auto; }
-#content[data-book="guidelines"] .cp-in, #content[data-book="downloads"] .cp-in { display: block; width: 100%; min-width: 0; height: auto; min-height: 100%; padding-inline: var(--inset); }
-#content[data-book="guidelines"] .cp-panel, #content[data-book="downloads"] .cp-panel { --bw: 100%; width: 100%; height: auto; overflow: visible; margin: 0; padding: 16px 0 20px; }
-#content[data-book="guidelines"] .cp-panel.is-first::before, #content[data-book="downloads"] .cp-panel.is-first::before { display: none; }
+/* A full-width reader prioritizes the brand pages. */
+#content[data-book="guidelines"] { --rr: 0px; --p0: var(--inset); }
+#content[data-book="guidelines"] .cp-cover, #content[data-book="guidelines"] .cp-ruler { display: none; }
+#content[data-book="guidelines"] .cp-track { overflow: hidden auto; scrollbar-width: auto; }
+#content[data-book="guidelines"] .cp-in { display: block; width: 100%; min-width: 0; height: auto; min-height: 100%; padding-inline: var(--inset); }
+#content[data-book="guidelines"] .cp-panel { --bw: 100%; width: 100%; height: auto; overflow: visible; margin: 0; padding: 16px 0 20px; }
+#content[data-book="guidelines"] .cp-panel.is-first::before { display: none; }
 #content[data-book="guidelines"] .cp-ptitle { display: none; }
 #content[data-book="guidelines"] .cp-top { margin-bottom: 8px; }
 #content[data-book="guidelines"] .cp-pdf-img { max-height: calc(100dvh - 225px); max-width: 100%; width: auto; }
@@ -850,8 +818,6 @@
 .cp-top { position: relative; }
 .cp-top:has(.cp-panel-downloads:not([hidden])) { padding-right: 140px; }
 .cp-top .cp-panel-downloads { position: absolute; top: 0; right: 0; width: auto; margin: 0; }
-#content[data-book="social"] .cp-panel:not(.is-first) .cp-top { display: block; }
-#content[data-book="social"] .cp-panel { scroll-margin-top: 12px; }
 @media(max-width:760px) {
  .cp-top:has(.cp-panel-downloads:not([hidden])) { padding-right: 116px; }
  .cp-panel-download-menu summary { padding: 9px 12px; font-size: 14px; }
@@ -859,3 +825,13 @@
 
 #content .cp-panel .cp-top { width: var(--bw); max-width: 100%; min-width: 0; box-sizing: border-box; }
 
+
+/* Reserve the ruler's own space so support details never scroll behind it. */
+@media (min-width: 761px) {
+ #content[data-book="downloads"] .cp-track { margin-bottom: var(--rr); }
+ #content[data-book="downloads"] .cp-panel {
+  scroll-padding-top: 16px;
+  scroll-padding-bottom: 24px;
+  padding-bottom: 24px;
+ }
+}

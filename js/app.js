@@ -27,7 +27,8 @@ const BOOKS=[
  {id:'downloads',title:'Downloads & Support',lines:['Downloads','&','Support'],head:['Downloads','& Support'],cx:835,d:105,hs:345,rot:-14,shelfLift:12.7,sbg:'#232125',sfg:'#F7931E',lab:'bot rot',cbg:'#1A1A1A',cfg:'#F7931E',ca:'#FAD409',
   desc:'Approved files and contacts.',sections:[
     {n:'Approved Assets',keys:['assets','files','download']},
-    {n:'Usage Instructions',keys:['usage','instructions']},
+    {n:'Usage Guide',keys:['usage','instructions','guide','how to use']},
+    {n:'Location',keys:['location','address','head office','directions','map']},
     {n:'Contact & Support',keys:['contact','support']}
   ]}
 ];
